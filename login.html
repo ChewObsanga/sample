@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Caloocan City Social Services Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#ff6600',
+                        secondary: '#ff8829',
+                        accent: '#ffb366',
+                        success: '#a5c90f',
+                        dark: '#6f9c3d'
+                    },
+                    fontFamily: {
+                        'sans': ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navigation Bar -->
+    <nav class="bg-primary shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- Left Side: Logo and City Name -->
+                <div class="flex items-center space-x-4">
+                    <img src="caloocan-seal.png" alt="Caloocan City Seal" class="w-12 h-12 object-contain">
+                    <div>
+                        <h1 class="text-xl font-bold text-white">Caloocan City</h1>
+                        <p class="text-white opacity-90 text-sm">Social Services Management System</p>
+                    </div>
+                </div>
+                
+                <!-- Right Side: Back to Home -->
+                <div class="flex items-center space-x-4">
+                    <a href="index.html" class="text-white hover:text-gray-200 font-medium transition-colors duration-200">
+                         Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Section -->
+    <div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-md w-full space-y-8">
+            <!-- Logo and Title -->
+            <div class="text-center">
+                <img src="caloocan-seal.png" alt="Caloocan City Seal" class="mx-auto w-24 h-24 object-contain mb-6">
+                <h2 class="text-3xl font-bold text-gray-900 mb-2">Mag-login</h2>
+                <p class="text-gray-600">Punan ang mga kailangan impormasyon upang ma-access ang iyong account</p>
+            </div>
+
+            <!-- Login Form -->
+            <form class="mt-8 space-y-6" onsubmit="handleLogin(event)">
+                <div class="space-y-4">
+                    <div>
+                        <label for="username" class="block text-sm font-medium text-gray-700 mb-2">
+                            Username o Email
+                        </label>
+                        <input 
+                            id="username" 
+                            name="username" 
+                            type="text" 
+                            required 
+                            minlength="3"
+                            maxlength="50"
+                            pattern="[a-zA-Z0-9@._-]+"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200"
+                            placeholder="Ilagay ang iyong username o email"
+                            oninput="validateUsername(this)"
+                        >
+                        <p id="username-error" class="text-red-500 text-xs mt-1 hidden"></p>
+                    </div>
+                    
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-700 mb-2">
+                            Password
+                        </label>
+                        <div class="relative">
+                            <input 
+                                id="password" 
+                                name="password" 
+                                type="password" 
+                                required 
+                                minlength="8"
+                                maxlength="128"
+                                class="w-full px-4 py-3 pr-12 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200"
+                                placeholder="Ilagay ang iyong password"
+                                oninput="validatePassword(this)"
+                            >
+                            <button 
+                                type="button" 
+                                onclick="togglePassword()" 
+                                class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700"
+                            >
+                                <svg id="eye-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <p id="password-error" class="text-red-500 text-xs mt-1 hidden"></p>
+                        <div class="mt-2">
+                            <div class="flex space-x-2">
+                                <div id="length-check" class="flex items-center text-xs">
+                                    <div class="w-2 h-2 rounded-full bg-gray-300 mr-1"></div>
+                                    <span class="text-gray-500">8+ characters</span>
+                                </div>
+                                <div id="uppercase-check" class="flex items-center text-xs">
+                                    <div class="w-2 h-2 rounded-full bg-gray-300 mr-1"></div>
+                                    <span class="text-gray-500">Uppercase</span>
+                                </div>
+                                <div id="lowercase-check" class="flex items-center text-xs">
+                                    <div class="w-2 h-2 rounded-full bg-gray-300 mr-1"></div>
+                                    <span class="text-gray-500">Lowercase</span>
+                                </div>
+                                <div id="number-check" class="flex items-center text-xs">
+                                    <div class="w-2 h-2 rounded-full bg-gray-300 mr-1"></div>
+                                    <span class="text-gray-500">Number</span>
+                                </div>
+                                <div id="special-check" class="flex items-center text-xs">
+                                    <div class="w-2 h-2 rounded-full bg-gray-300 mr-1"></div>
+                                    <span class="text-gray-500">Special</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2FA Section -->
+                    <div id="twofa-section" class="hidden">
+                        <label for="otp" class="block text-sm font-medium text-gray-700 mb-2">
+                            One-Time Password (OTP)
+                        </label>
+                        <div class="flex space-x-2">
+                            <input 
+                                id="otp" 
+                                name="otp" 
+                                type="text" 
+                                maxlength="6"
+                                pattern="[0-9]{6}"
+                                class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 text-center text-lg tracking-widest"
+                                placeholder="000000"
+                                oninput="validateOTP(this)"
+                            >
+                            <button 
+                                type="button" 
+                                onclick="resendOTP()" 
+                                id="resend-btn"
+                                class="px-4 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg transition-colors duration-200 text-sm"
+                                disabled
+                            >
+                                Resend OTP
+                            </button>
+                        </div>
+                        <p id="otp-error" class="text-red-500 text-xs mt-1 hidden"></p>
+                        <p class="text-xs text-gray-500 mt-1">
+                            OTP naipadala sa iyong email/SMS. May 5 minuto na validity.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <input 
+                            id="remember-me" 
+                            name="remember-me" 
+                            type="checkbox" 
+                            class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded"
+                        >
+                        <label for="remember-me" class="ml-2 block text-sm text-gray-700">
+                            Tandaan
+                        </label>
+                    </div>
+                    
+                    <div class="text-sm">
+                        <a href="#" class="font-medium text-primary hover:text-secondary transition-colors duration-200">
+                            Nakalimutan ang password?
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <button 
+                        type="submit" 
+                        class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-primary hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all duration-200"
+                    >
+                        Mag-login
+                    </button>
+                </div>
+
+                <div class="text-center">
+                    <p class="text-sm text-gray-600">
+                        Wala pang account? 
+                        <a href="register.html" class="font-medium text-primary hover:text-secondary transition-colors duration-200">
+                            Mag-register dito
+                        </a>
+                    </p>
+                </div>
+            </form>
+
+            <!-- Security Features -->
+            <div class="mt-8 space-y-4">
+                <!-- Security Information -->
+                <div class="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <h3 class="text-sm font-medium text-blue-800 mb-2">Mga Paalala sa Seguridad:</h3>
+                    <ul class="text-xs text-blue-700 space-y-1">
+                        <li>• Siguraduhing tama ang impormasyong ilalagay</li>
+                        <li>• Ingatan ang OTP at huwag ibahagi sa iba</li>
+                        <li>• Huwag ibahagi ang iyong password sa iba</li>
+                        <li>• Kung may problema, tumawag sa IT Department</li>
+                    </ul>
+                </div>
+
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-sm text-gray-300">
+                © 2024 Caloocan City Social Services Management System. Lahat ng karapatan ay nakalaan.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Security configuration
+        const SECURITY_CONFIG = {
+            maxLoginAttempts: 5,
+            lockoutDuration: 15 * 60 * 1000, // 15 minutes
+            sessionTimeout: 30 * 60 * 1000, // 30 minutes
+            otpExpiry: 5 * 60 * 1000 // 5 minutes
+        };
+
+        let loginAttempts = 0;
+        let lockoutTime = 0;
+        let currentSession = null;
+
+        // Input validation functions
+        function validateUsername(input) {
+            const value = input.value;
+            const errorElement = document.getElementById('username-error');
+            
+            if (value.length < 3) {
+                showError(errorElement, 'Username ay dapat may 3 characters o higit pa');
+                return false;
+            }
+            
+            if (!/^[a-zA-Z0-9@._-]+$/.test(value)) {
+                showError(errorElement, 'Username ay dapat may letters, numbers, @, ., _, - lamang');
+                return false;
+            }
+            
+            hideError(errorElement);
+            return true;
+        }
+
+        function validatePassword(input) {
+            const value = input.value;
+            const errorElement = document.getElementById('password-error');
+            
+            // Update password strength indicators
+            updatePasswordStrength(value);
+            
+            if (value.length < 8) {
+                showError(errorElement, 'Password ay dapat may 8 characters o higit pa');
+                return false;
+            }
+            
+            if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])/.test(value)) {
+                showError(errorElement, 'Password ay dapat may uppercase, lowercase, number, at special character');
+                return false;
+            }
+            
+            hideError(errorElement);
+            return true;
+        }
+
+        function validateOTP(input) {
+            const value = input.value;
+            const errorElement = document.getElementById('otp-error');
+            
+            if (!/^\d{6}$/.test(value)) {
+                showError(errorElement, 'OTP ay dapat 6 digits');
+                return false;
+            }
+            
+            hideError(errorElement);
+            return true;
+        }
+
+        function updatePasswordStrength(password) {
+            const checks = {
+                length: password.length >= 8,
+                uppercase: /[A-Z]/.test(password),
+                lowercase: /[a-z]/.test(password),
+                number: /\d/.test(password),
+                special: /[@$!%*?&]/.test(password)
+            };
+
+            Object.keys(checks).forEach(check => {
+                const element = document.getElementById(`${check}-check`);
+                const dot = element.querySelector('div');
+                const text = element.querySelector('span');
+                
+                if (checks[check]) {
+                    dot.className = 'w-2 h-2 rounded-full bg-green-500 mr-1';
+                    text.className = 'text-green-600';
+                } else {
+                    dot.className = 'w-2 h-2 rounded-full bg-gray-300 mr-1';
+                    text.className = 'text-gray-500';
+                }
+            });
+        }
+
+        function showError(element, message) {
+            element.textContent = message;
+            element.classList.remove('hidden');
+        }
+
+        function hideError(element) {
+            element.classList.add('hidden');
+        }
+
+        // Password visibility toggle
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('eye-icon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.878 9.878L3 3m6.878 6.878L21 21"></path>';
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>';
+            }
+        }
+
+        // OTP functions
+        function resendOTP() {
+            const resendBtn = document.getElementById('resend-btn');
+            resendBtn.disabled = true;
+            resendBtn.textContent = 'Sending...';
+            
+            // Simulate OTP sending
+            setTimeout(() => {
+                resendBtn.textContent = 'OTP Sent!';
+                setTimeout(() => {
+                    resendBtn.textContent = 'Resend OTP';
+                    resendBtn.disabled = false;
+                }, 2000);
+            }, 1000);
+        }
+
+        // Enhanced login function with security measures
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            // Check if account is locked
+            if (isAccountLocked()) {
+                alert('Ang iyong account ay naka-lock. Subukan muli pagkatapos ng 15 minuto.');
+                return;
+            }
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const rememberMe = document.getElementById('remember-me').checked;
+            
+            // Validate inputs
+            if (!validateUsername(document.getElementById('username')) || 
+                !validatePassword(document.getElementById('password'))) {
+                return;
+            }
+            
+            // Simulate login process with security
+            console.log('Login attempt:', { username, rememberMe });
+            
+            // Show loading state
+            const submitButton = event.target.querySelector('button[type="submit"]');
+            const originalText = submitButton.textContent;
+            submitButton.textContent = 'Naglo-load...';
+            submitButton.disabled = true;
+            
+            // Simulate API call with 2FA
+            setTimeout(() => {
+                // For demo purposes, show 2FA
+                show2FASection();
+                
+                // Reset button
+                submitButton.textContent = originalText;
+                submitButton.disabled = false;
+                
+            }, 1500);
+        }
+
+        function show2FASection() {
+            document.getElementById('twofa-section').classList.remove('hidden');
+            document.getElementById('otp').focus();
+            
+            // Start OTP countdown
+            startOTPCountdown();
+        }
+
+        function startOTPCountdown() {
+            const resendBtn = document.getElementById('resend-btn');
+            let timeLeft = 60;
+            
+            const countdown = setInterval(() => {
+                if (timeLeft > 0) {
+                    resendBtn.textContent = `Resend OTP (${timeLeft}s)`;
+                    timeLeft--;
+                } else {
+                    resendBtn.textContent = 'Resend OTP';
+                    resendBtn.disabled = false;
+                    clearInterval(countdown);
+                }
+            }, 1000);
+        }
+
+        function isAccountLocked() {
+            if (loginAttempts >= SECURITY_CONFIG.maxLoginAttempts) {
+                const now = Date.now();
+                if (now - lockoutTime < SECURITY_CONFIG.lockoutDuration) {
+                    return true;
+                } else {
+                    // Reset lockout
+                    loginAttempts = 0;
+                    lockoutTime = 0;
+                }
+            }
+            return false;
+        }
+
+        function recordFailedLogin() {
+            loginAttempts++;
+            if (loginAttempts >= SECURITY_CONFIG.maxLoginAttempts) {
+                lockoutTime = Date.now();
+                alert(`Masyadong maraming failed login attempts. Ang iyong account ay naka-lock sa 15 minuto.`);
+            }
+        }
+
+        // Session management
+        function createSession(userData) {
+            currentSession = {
+                id: generateSessionId(),
+                user: userData,
+                created: Date.now(),
+                expires: Date.now() + SECURITY_CONFIG.sessionTimeout
+            };
+            
+            // Store session securely
+            sessionStorage.setItem('session', JSON.stringify(currentSession));
+            
+            // Set session timeout
+            setTimeout(() => {
+                if (currentSession) {
+                    logout('Session expired. Please login again.');
+                }
+            }, SECURITY_CONFIG.sessionTimeout);
+        }
+
+        function generateSessionId() {
+            return 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        }
+
+        function logout(reason = 'Logged out successfully') {
+            currentSession = null;
+            sessionStorage.removeItem('session');
+            alert(reason);
+            // Redirect to login page
+            window.location.reload();
+        }
+
+        // Initialize security features
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check for existing session
+            const existingSession = sessionStorage.getItem('session');
+            if (existingSession) {
+                try {
+                    const session = JSON.parse(existingSession);
+                    if (session.expires > Date.now()) {
+                        // Valid session exists
+                        currentSession = session;
+                        alert('May existing session ka pa. Redirecting...');
+                        // Redirect to dashboard
+                        // window.location.href = 'dashboard.html';
+                    } else {
+                        // Expired session
+                        sessionStorage.removeItem('session');
+                    }
+                } catch (e) {
+                    sessionStorage.removeItem('session');
+                }
+            }
+
+            // Add input focus effects
+            const inputs = document.querySelectorAll('input[type="text"], input[type="password"]');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.parentElement.classList.add('ring-2', 'ring-primary', 'ring-opacity-20');
+                });
+                
+                input.addEventListener('blur', function() {
+                    this.parentElement.classList.remove('ring-2', 'ring-primary', 'ring-opacity-20');
+                });
+            });
+
+            // Auto-logout on inactivity
+            let inactivityTimer;
+            function resetInactivityTimer() {
+                clearTimeout(inactivityTimer);
+                inactivityTimer = setTimeout(() => {
+                    if (currentSession) {
+                        logout('Inactive session. Please login again.');
+                    }
+                }, SECURITY_CONFIG.sessionTimeout);
+            }
+
+            // Reset timer on user activity
+            ['mousedown', 'mousemove', 'keypress', 'scroll', 'touchstart'].forEach(event => {
+                document.addEventListener(event, resetInactivityTimer, true);
+            });
+
+            resetInactivityTimer();
+        });
+    </script>
+</body>
+</html>

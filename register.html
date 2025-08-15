@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Caloocan City Social Services Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#ff6600',
+                        secondary: '#ff8829',
+                        accent: '#ffb366',
+                        success: '#a5c90f',
+                        dark: '#6f9c3d'
+                    },
+                    fontFamily: {
+                        'sans': ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navigation Bar -->
+    <nav class="bg-primary shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- Left Side: Logo and City Name -->
+                <div class="flex items-center space-x-4">
+                    <img src="caloocan-seal.png" alt="Caloocan City Seal" class="w-12 h-12 object-contain">
+                    <div>
+                        <h1 class="text-xl font-bold text-white">Caloocan City</h1>
+                        <p class="text-white opacity-90 text-sm">Social Services Management System</p>
+                    </div>
+                </div>
+                
+                <!-- Right Side: Back to Home and Login -->
+                <div class="flex items-center space-x-4">
+                    <a href="index.html" class="text-white hover:text-gray-200 font-medium transition-colors duration-200">
+                        Home
+                    </a>
+                    <a href="login.html" class="text-white hover:text-gray-200 font-medium transition-colors duration-200">
+                        Login
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Registration Section -->
+    <div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl w-full space-y-8">
+            <!-- Logo and Title -->
+            <div class="text-center">
+                <img src="caloocan-seal.png" alt="Caloocan City Seal" class="mx-auto w-24 h-24 object-contain mb-6">
+                <h2 class="text-3xl font-bold text-gray-900 mb-2">Mag-register</h2>
+                <p class="text-gray-600">Gumawa ng account para ma-access ang system</p>
+            </div>
+
+            <!-- Registration Form -->
+            <form class="mt-8 space-y-6" onsubmit="handleRegistration(event)">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Personal Information -->
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Personal Information</h3>
+                        
+                        <div>
+                            <label for="firstName" class="block text-sm font-medium text-gray-700 mb-2">
+                                First Name *
+                            </label>
+                            <input 
+                                id="firstName" 
+                                name="firstName" 
+                                type="text" 
+                                required 
+                                minlength="2"
+                                maxlength="50"
+                                pattern="[a-zA-Z\s]+"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200"
+                                placeholder="Ilagay ang iyong first name"
+                                oninput="validateName(this, 'firstName-error')"
+                            >
+                            <p id="firstName-error" class="text-red-500 text-xs mt-1 hidden"></p>
+                        </div>
+
+                        <div>
+                            <label for="lastName" class="block text-sm font-medium text-gray-700 mb-2">
+                                Last Name *
+                            </label>
+                            <input 
+                                id="lastName" 
+                                name="lastName" 
+                                type="text" 
+                                required 
+                                minlength="2"
+                                maxlength="50"
+                                pattern="[a-zA-Z\s]+"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200"
+                                placeholder="Ilagay ang iyong last name"
+                                oninput="validateName(this, 'lastName-error')"
+                            >
+                            <p id="lastName-error" class="text-red-500 text-xs mt-1 hidden"></p>
+                        </div>
+
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
+                                Email Address *
+                            </label>
+                            <input 
+                                id="email" 
+                                name="email" 
+                                type="email" 
+                                required 
+                                maxlength="100"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200"
+                                placeholder="example@email.com"
+                                oninput="validateEmail(this)"
+                            >
+                            <p id="email-error" class="text-red-500 text-xs mt-1 hidden"></p>
+                        </div>
+
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">
+                                Phone Number *
+                            </label>
+                            <input 
+                                id="phone" 
+                                name="phone" 
+                                type="tel" 
+                                required 
+                                pattern="[0-9+\-\s()]+"
+                                maxlength="20"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200"
+                                placeholder="+63 912 345 6789"
+                                oninput="validatePhone(this)"
+                            >
+                            <p id="phone-error" class="text-red-500 text-xs mt-1 hidden"></p>
+                        </div>
+
+                        <div>
+                            <label for="birthDate" class="block text-sm font-medium text-gray-700 mb-2">
+                                Date of Birth *
+                            </label>
+                            <input 
+                                id="birthDate" 
+                                name="birthDate" 
+                                type="date" 
+                                required 
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200"
+                                onchange="validateBirthDate(this)"
+                            >
+                            <p id="birthDate-error" class="text-red-500 text-xs mt-1 hidden"></p>
+                        </div>
+                    </div>
+
+                    <!-- Account Security -->
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Account Security</h3>
+                        
+                        <div>
+                            <label for="username" class="block text-sm font-medium text-gray-700 mb-2">
+                                Username *
+                            </label>
+                            <input 
+                                id="username" 
+                                name="username" 
+                                type="text" 
+                                required 
+                                minlength="3"
+                                maxlength="30"
+                                pattern="[a-zA-Z0-9_]+"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200"
+                                placeholder="Choose a unique username"
+                                oninput="validateUsername(this)"
+                            >
+                            <p id="username-error" class="text-red-500 text-xs mt-1 hidden"></p>
+                        </div>
+
+                        <div>
+                            <label for="password" class="block text-sm font-medium text-gray-700 mb-2">
+                                Password *
+                            </label>
+                            <div class="relative">
+                                <input 
+                                    id="password" 
+                                    name="password" 
+                                    type="password" 
+                                    required 
+                                    minlength="8"
+                                    maxlength="128"
+                                    class="w-full px-4 py-3 pr-12 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200"
+                                    placeholder="Create a strong password"
+                                    oninput="validatePassword(this)"
+                                >
+                                <button 
+                                    type="button" 
+                                    onclick="togglePassword('password')" 
+                                    class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700"
+                                >
+                                    <svg id="password-eye-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                            <p id="password-error" class="text-red-500 text-xs mt-1 hidden"></p>
+                            
+                            <!-- Password Strength Indicator -->
+                            <div class="mt-2">
+                                <div class="flex space-x-2">
+                                    <div id="length-check" class="flex items-center text-xs">
+                                        <div class="w-2 h-2 rounded-full bg-gray-300 mr-1"></div>
+                                        <span class="text-gray-500">8+ characters</span>
+                                    </div>
+                                    <div id="uppercase-check" class="flex items-center text-xs">
+                                        <div class="w-2 h-2 rounded-full bg-gray-300 mr-1"></div>
+                                        <span class="text-gray-500">Uppercase</span>
+                                    </div>
+                                    <div id="lowercase-check" class="flex items-center text-xs">
+                                        <div class="w-2 h-2 rounded-full bg-gray-300 mr-1"></div>
+                                        <span class="text-gray-500">Lowercase</span>
+                                    </div>
+                                    <div id="number-check" class="flex items-center text-xs">
+                                        <div class="w-2 h-2 rounded-full bg-gray-300 mr-1"></div>
+                                        <span class="text-gray-500">Number</span>
+                                    </div>
+                                    <div id="special-check" class="flex items-center text-xs">
+                                        <div class="w-2 h-2 rounded-full bg-gray-300 mr-1"></div>
+                                        <span class="text-gray-500">Special</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="confirmPassword" class="block text-sm font-medium text-gray-700 mb-2">
+                                Confirm Password *
+                            </label>
+                            <div class="relative">
+                                <input 
+                                    id="confirmPassword" 
+                                    name="confirmPassword" 
+                                    type="password" 
+                                    required 
+                                    class="w-full px-4 py-3 pr-12 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200"
+                                    placeholder="Confirm your password"
+                                    oninput="validateConfirmPassword(this)"
+                                >
+                                <button 
+                                    type="button" 
+                                    onclick="togglePassword('confirmPassword')" 
+                                    class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700"
+                                >
+                                    <svg id="confirmPassword-eye-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                            <p id="confirmPassword-error" class="text-red-500 text-xs mt-1 hidden"></p>
+                        </div>
+
+                        <!-- CAPTCHA Section -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Security Verification *
+                            </label>
+                            <div class="bg-gray-100 p-4 rounded-lg">
+                                <div class="flex items-center space-x-3">
+                                    <div id="captcha-display" class="bg-white px-4 py-2 rounded border-2 border-dashed border-gray-300 font-mono text-lg tracking-widest select-none">
+                                        <!-- CAPTCHA will be generated here -->
+                                    </div>
+                                    <button 
+                                        type="button" 
+                                        onclick="generateCaptcha()" 
+                                        class="text-primary hover:text-secondary text-sm font-medium"
+                                    >
+                                        Refresh
+                                    </button>
+                                </div>
+                                <input 
+                                    id="captcha-input" 
+                                    name="captcha" 
+                                    type="text" 
+                                    required 
+                                    maxlength="6"
+                                    class="w-full mt-3 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200"
+                                    placeholder="Enter the code above"
+                                    oninput="validateCaptcha(this)"
+                                >
+                                <p id="captcha-error" class="text-red-500 text-xs mt-1 hidden"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Terms and Conditions -->
+                <div class="flex items-start space-x-3">
+                    <input 
+                        id="terms" 
+                        name="terms" 
+                        type="checkbox" 
+                        required 
+                        class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded mt-1"
+                    >
+                                         <label for="terms" class="text-sm text-gray-700">
+                         Sumasang-ayon ako sa <button type="button" onclick="showTermsModal()" class="text-primary hover:text-secondary underline bg-transparent border-none cursor-pointer">Mga Tuntunin at Kondisyon</button> at <button type="button" onclick="showPrivacyModal()" class="text-primary hover:text-secondary underline bg-transparent border-none cursor-pointer">Privacy Policy</button> ng Caloocan City Social Services Management System. *
+                     </label>
+                </div>
+
+                <!-- Submit Button -->
+                <div>
+                    <button 
+                        type="submit" 
+                        id="submit-btn"
+                        class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-primary hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                        Gumawa ng Account
+                    </button>
+                </div>
+
+                <!-- Login Link -->
+                <div class="text-center">
+                    <p class="text-sm text-gray-600">
+                        May account ka na? 
+                        <a href="login.html" class="font-medium text-primary hover:text-secondary transition-colors duration-200">
+                            Mag-login dito
+                        </a>
+                    </p>
+                </div>
+            </form>
+
+            <!-- Security Features -->
+            <div class="mt-8 space-y-4">
+                <!-- Security Information -->
+                <div class="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <h3 class="text-sm font-medium text-blue-800 mb-2">Mga Paalala sa Seguridad:</h3>
+                    <ul class="text-xs text-blue-700 space-y-1">
+                        <li>• Siguraduhing tama ang impormasyong ilalagay</li>
+                        <li>• Gumamit ng malakas na password</li>
+                        <li>• Huwag ibahagi ang iyong account sa iba</li>
+                        <li>• Regular na i-update ang iyong password</li>
+                    </ul>
+                </div>
+
+                <!-- Security Standards -->
+               
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-sm text-gray-300">
+                © 2024 Caloocan City Social Services Management System. Lahat ng karapatan ay nakalaan.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Security configuration
+        const SECURITY_CONFIG = {
+            maxRegistrationAttempts: 3,
+            lockoutDuration: 30 * 60 * 1000, // 30 minutes
+            passwordMinLength: 8,
+            usernameMinLength: 3
+        };
+
+        let registrationAttempts = 0;
+        let lockoutTime = 0;
+        let currentCaptcha = '';
+
+        // Initialize CAPTCHA on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            generateCaptcha();
+            initializeFormValidation();
+        });
+
+        // CAPTCHA functions
+        function generateCaptcha() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            currentCaptcha = '';
+            for (let i = 0; i < 6; i++) {
+                currentCaptcha += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            document.getElementById('captcha-display').textContent = currentCaptcha;
+        }
+
+        // Input validation functions
+        function validateName(input, errorId) {
+            const value = input.value.trim();
+            const errorElement = document.getElementById(errorId);
+            
+            if (value.length < 2) {
+                showError(errorElement, 'Name ay dapat may 2 characters o higit pa');
+                return false;
+            }
+            
+            if (!/^[a-zA-Z\s]+$/.test(value)) {
+                showError(errorElement, 'Name ay dapat may letters at spaces lamang');
+                return false;
+            }
+            
+            hideError(errorElement);
+            return true;
+        }
+
+        function validateEmail(input) {
+            const value = input.value.trim();
+            const errorElement = document.getElementById('email-error');
+            
+            if (!value) {
+                showError(errorElement, 'Email ay kailangan');
+                return false;
+            }
+            
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(value)) {
+                showError(errorElement, 'Ilagay ang tamang email format');
+                return false;
+            }
+            
+            hideError(errorElement);
+            return true;
+        }
+
+        function validatePhone(input) {
+            const value = input.value.trim();
+            const errorElement = document.getElementById('phone-error');
+            
+            if (!value) {
+                showError(errorElement, 'Phone number ay kailangan');
+                return false;
+            }
+            
+            const phoneRegex = /^[0-9+\-\s()]+$/;
+            if (!phoneRegex.test(value)) {
+                showError(errorElement, 'Phone number ay dapat may numbers, +, -, spaces, at () lamang');
+                return false;
+            }
+            
+            if (value.replace(/[^0-9]/g, '').length < 10) {
+                showError(errorElement, 'Phone number ay dapat may 10 digits o higit pa');
+                return false;
+            }
+            
+            hideError(errorElement);
+            return true;
+        }
+
+        function validateBirthDate(input) {
+            const value = input.value;
+            const errorElement = document.getElementById('birthDate-error');
+            
+            if (!value) {
+                showError(errorElement, 'Date of birth ay kailangan');
+                return false;
+            }
+            
+            const birthDate = new Date(value);
+            const today = new Date();
+            const age = today.getFullYear() - birthDate.getFullYear();
+            
+            if (age < 13) {
+                showError(errorElement, 'Dapat 13 years old o higit pa para mag-register');
+                return false;
+            }
+            
+            if (age > 120) {
+                showError(errorElement, 'Invalid date of birth');
+                return false;
+            }
+            
+            hideError(errorElement);
+            return true;
+        }
+
+        function validateUsername(input) {
+            const value = input.value.trim();
+            const errorElement = document.getElementById('username-error');
+            
+            if (value.length < SECURITY_CONFIG.usernameMinLength) {
+                showError(errorElement, `Username ay dapat may ${SECURITY_CONFIG.usernameMinLength} characters o higit pa`);
+                return false;
+            }
+            
+            if (!/^[a-zA-Z0-9_]+$/.test(value)) {
+                showError(errorElement, 'Username ay dapat may letters, numbers, at underscore lamang');
+                return false;
+            }
+            
+            // Check for common patterns
+            if (/^(admin|root|user|test|guest)$/i.test(value)) {
+                showError(errorElement, 'Username ay hindi pwedeng gamitin');
+                return false;
+            }
+            
+            hideError(errorElement);
+            return true;
+        }
+
+        function validatePassword(input) {
+            const value = input.value;
+            const errorElement = document.getElementById('password-error');
+            
+            // Update password strength indicators
+            updatePasswordStrength(value);
+            
+            if (value.length < SECURITY_CONFIG.passwordMinLength) {
+                showError(errorElement, `Password ay dapat may ${SECURITY_CONFIG.passwordMinLength} characters o higit pa`);
+                return false;
+            }
+            
+            if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])/.test(value)) {
+                showError(errorElement, 'Password ay dapat may uppercase, lowercase, number, at special character');
+                return false;
+            }
+            
+            // Check for common weak passwords
+            if (/^(password|123456|qwerty|admin|letmein)$/i.test(value)) {
+                showError(errorElement, 'Password ay masyadong mahina');
+                return false;
+            }
+            
+            hideError(errorElement);
+            return true;
+        }
+
+        function validateConfirmPassword(input) {
+            const password = document.getElementById('password').value;
+            const confirmPassword = input.value;
+            const errorElement = document.getElementById('confirmPassword-error');
+            
+            if (confirmPassword !== password) {
+                showError(errorElement, 'Passwords ay hindi magkatugma');
+                return false;
+            }
+            
+            hideError(errorElement);
+            return true;
+        }
+
+        function validateCaptcha(input) {
+            const value = input.value.trim().toUpperCase();
+            const errorElement = document.getElementById('captcha-error');
+            
+            if (value !== currentCaptcha) {
+                showError(errorElement, 'CAPTCHA code ay mali');
+                return false;
+            }
+            
+            hideError(errorElement);
+            return true;
+        }
+
+        function updatePasswordStrength(password) {
+            const checks = {
+                length: password.length >= SECURITY_CONFIG.passwordMinLength,
+                uppercase: /[A-Z]/.test(password),
+                lowercase: /[a-z]/.test(password),
+                number: /\d/.test(password),
+                special: /[@$!%*?&]/.test(password)
+            };
+
+            Object.keys(checks).forEach(check => {
+                const element = document.getElementById(`${check}-check`);
+                if (element) {
+                    const dot = element.querySelector('div');
+                    const text = element.querySelector('span');
+                    
+                    if (checks[check]) {
+                        dot.className = 'w-2 h-2 rounded-full bg-green-500 mr-1';
+                        text.className = 'text-green-600';
+                    } else {
+                        dot.className = 'w-2 h-2 rounded-full bg-gray-300 mr-1';
+                        text.className = 'text-gray-500';
+                    }
+                }
+            });
+        }
+
+        function showError(element, message) {
+            element.textContent = message;
+            element.classList.remove('hidden');
+        }
+
+        function hideError(element) {
+            element.classList.add('hidden');
+        }
+
+        // Password visibility toggle
+        function togglePassword(inputId) {
+            const passwordInput = document.getElementById(inputId);
+            const eyeIcon = document.getElementById(`${inputId}-eye-icon`);
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.878 9.878L3 3m6.878 6.878L21 21"></path>';
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>';
+            }
+        }
+
+        // Enhanced registration function with security measures
+        function handleRegistration(event) {
+            event.preventDefault();
+            
+            // Check if registration is locked
+            if (isRegistrationLocked()) {
+                alert('Masyadong maraming failed registration attempts. Subukan muli pagkatapos ng 30 minuto.');
+                return;
+            }
+            
+            // Validate all inputs
+            const validations = [
+                validateName(document.getElementById('firstName'), 'firstName-error'),
+                validateName(document.getElementById('lastName'), 'lastName-error'),
+                validateEmail(document.getElementById('email')),
+                validatePhone(document.getElementById('phone')),
+                validateBirthDate(document.getElementById('birthDate')),
+                validateUsername(document.getElementById('username')),
+                validatePassword(document.getElementById('password')),
+                validateConfirmPassword(document.getElementById('confirmPassword')),
+                validateCaptcha(document.getElementById('captcha-input'))
+            ];
+            
+            if (validations.some(v => !v)) {
+                recordFailedRegistration();
+                return;
+            }
+            
+            // Get form data
+            const formData = {
+                firstName: document.getElementById('firstName').value.trim(),
+                lastName: document.getElementById('lastName').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                birthDate: document.getElementById('birthDate').value,
+                username: document.getElementById('username').value.trim(),
+                password: document.getElementById('password').value,
+                terms: document.getElementById('terms').checked
+            };
+            
+            // Simulate registration process
+            console.log('Registration attempt:', { 
+                firstName: formData.firstName, 
+                lastName: formData.lastName, 
+                email: formData.email, 
+                username: formData.username,
+                terms: formData.terms 
+            });
+            
+            // Show loading state
+            const submitButton = document.getElementById('submit-btn');
+            const originalText = submitButton.textContent;
+            submitButton.textContent = 'Naglo-load...';
+            submitButton.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                // For demo purposes, show success
+                alert('Matagumpay na nag-register! Mangyaring i-check ang iyong email para sa verification.');
+                
+                // Reset form
+                event.target.reset();
+                generateCaptcha();
+                
+                // Reset button
+                submitButton.textContent = originalText;
+                submitButton.disabled = false;
+                
+                // Redirect to login page
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+                
+            }, 2000);
+        }
+
+        function isRegistrationLocked() {
+            if (registrationAttempts >= SECURITY_CONFIG.maxRegistrationAttempts) {
+                const now = Date.now();
+                if (now - lockoutTime < SECURITY_CONFIG.lockoutDuration) {
+                    return true;
+                } else {
+                    // Reset lockout
+                    registrationAttempts = 0;
+                    lockoutTime = 0;
+                }
+            }
+            return false;
+        }
+
+        function recordFailedRegistration() {
+            registrationAttempts++;
+            if (registrationAttempts >= SECURITY_CONFIG.maxRegistrationAttempts) {
+                lockoutTime = Date.now();
+                alert(`Masyadong maraming failed registration attempts. Ang registration ay naka-lock sa 30 minuto.`);
+            }
+        }
+
+        function initializeFormValidation() {
+            // Add input focus effects
+            const inputs = document.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"], input[type="password"], input[type="date"]');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.parentElement.classList.add('ring-2', 'ring-primary', 'ring-opacity-20');
+                });
+                
+                input.addEventListener('blur', function() {
+                    this.parentElement.classList.remove('ring-2', 'ring-primary', 'ring-opacity-20');
+                });
+            });
+
+            // Real-time validation
+            document.getElementById('firstName').addEventListener('blur', function() {
+                validateName(this, 'firstName-error');
+            });
+            
+            document.getElementById('lastName').addEventListener('blur', function() {
+                validateName(this, 'lastName-error');
+            });
+            
+            document.getElementById('email').addEventListener('blur', function() {
+                validateEmail(this);
+            });
+            
+            document.getElementById('phone').addEventListener('blur', function() {
+                validatePhone(this);
+            });
+            
+            document.getElementById('birthDate').addEventListener('change', function() {
+                validateBirthDate(this);
+            });
+            
+            document.getElementById('username').addEventListener('blur', function() {
+                validateUsername(this);
+            });
+            
+            document.getElementById('password').addEventListener('blur', function() {
+                validatePassword(this);
+            });
+            
+            document.getElementById('confirmPassword').addEventListener('blur', function() {
+                validateConfirmPassword(this);
+            });
+        }
+
+                 // Terms and Conditions Modal Functions
+         function showTermsModal() {
+             document.getElementById('termsModal').classList.remove('hidden');
+             document.body.style.overflow = 'hidden'; // Prevent background scrolling
+         }
+ 
+         function closeTermsModal() {
+             document.getElementById('termsModal').classList.add('hidden');
+             document.body.style.overflow = 'auto'; // Restore scrolling
+         }
+ 
+         function acceptTerms() {
+             document.getElementById('terms').checked = true;
+             closeTermsModal();
+             // Show success message
+             alert('Salamat! Sumasang-ayon ka na sa mga Tuntunin at Kondisyon.');
+         }
+
+         // Privacy Policy Modal Functions
+         function showPrivacyModal() {
+             document.getElementById('privacyModal').classList.remove('hidden');
+             document.body.style.overflow = 'hidden'; // Prevent background scrolling
+         }
+ 
+         function closePrivacyModal() {
+             document.getElementById('privacyModal').classList.add('hidden');
+             document.body.style.overflow = 'auto'; // Restore scrolling
+         }
+ 
+         function acceptPrivacy() {
+             document.getElementById('terms').checked = true;
+             closePrivacyModal();
+             // Show success message
+             alert('Salamat! Sumasang-ayon ka na sa Privacy Policy.');
+         }
+
+                 // Close modal when clicking outside
+         document.addEventListener('DOMContentLoaded', function() {
+             const termsModal = document.getElementById('termsModal');
+             const privacyModal = document.getElementById('privacyModal');
+             
+             // Terms Modal event listeners
+             termsModal.addEventListener('click', function(e) {
+                 if (e.target === termsModal) {
+                     closeTermsModal();
+                 }
+             });
+ 
+             // Privacy Modal event listeners
+             privacyModal.addEventListener('click', function(e) {
+                 if (e.target === privacyModal) {
+                     closePrivacyModal();
+                 }
+             });
+ 
+             // Close modals with Escape key
+             document.addEventListener('keydown', function(e) {
+                 if (e.key === 'Escape') {
+                     if (!termsModal.classList.contains('hidden')) {
+                         closeTermsModal();
+                     }
+                     if (!privacyModal.classList.contains('hidden')) {
+                         closePrivacyModal();
+                     }
+                 }
+             });
+         });
+    </script>
+
+    <!-- Terms and Conditions Modal -->
+    <div id="termsModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[85vh] overflow-hidden">
+                <!-- Modal Header -->
+                <div class="bg-primary text-white px-6 py-4 flex justify-between items-center">
+                    <div class="flex items-center space-x-3">
+                        <img src="caloocan-seal.png" alt="Caloocan City Seal" class="w-8 h-8 object-contain">
+                        <h3 class="text-xl font-bold">Mga Tuntunin at Kondisyon</h3>
+                    </div>
+                    <button onclick="closeTermsModal()" class="text-white hover:text-gray-200 text-2xl font-bold">
+                        ×
+                    </button>
+                </div>
+
+                                 <!-- Modal Content -->
+                 <div class="p-6 overflow-y-auto max-h-[calc(85vh-140px)]">
+                     <div class="space-y-4">
+                         <!-- Introduction -->
+                         <section>
+                             <h4 class="text-base font-bold text-gray-900 mb-2">1. Panimula</h4>
+                             <div class="text-gray-700 space-y-1 text-xs">
+                                 <p>Ang mga Tuntunin at Kondisyon na ito ay naglalarawan ng mga patakaran at regulasyon sa paggamit ng Caloocan City Social Services Management System (CCSSMS). Sa pag-access at paggamit ng system na ito, sumasang-ayon ka na sundin ang lahat ng mga tuntunin na nakasaad dito.</p>
+                                 <p>Ang CCSSMS ay isang digital platform na naglalayong magbigay ng mas mahusay na serbisyo sa mga residente ng Caloocan City sa pamamagitan ng automated na pamamahala ng social services, ayuda distribution, at queue management.</p>
+                             </div>
+                         </section>
+
+                                                 <!-- User Registration -->
+                         <section>
+                             <h4 class="text-base font-bold text-gray-900 mb-2">2. Pagpaparehistro ng User</h4>
+                             <div class="text-gray-700 space-y-1 text-xs">
+                                 <p><strong>2.1 Eligibility:</strong> Maaari lamang magparehistro ang mga residente ng Caloocan City na may edad 13 taong gulang pataas.</p>
+                                 <p><strong>2.2 Accuracy ng Information:</strong> Dapat na tama at totoo ang lahat ng impormasyong ibibigay sa pagpaparehistro.</p>
+                                 <p><strong>2.3 Account Security:</strong> Ang user ay responsable sa pagprotekta ng kanilang username at password.</p>
+                                 <p><strong>2.4 Single Account:</strong> Isang account lamang ang maaaring gamitin bawat tao.</p>
+                             </div>
+                         </section>
+
+                                                 <!-- Acceptable Use -->
+                         <section>
+                             <h4 class="text-base font-bold text-gray-900 mb-2">3. Katanggap-tanggap na Paggamit</h4>
+                             <div class="text-gray-700 space-y-1 text-xs">
+                                 <p><strong>3.1 Legal Use:</strong> Ang system ay dapat gamitin lamang para sa mga layuning legal at naaayon sa mga layunin nito.</p>
+                                 <p><strong>3.2 Prohibited Activities:</strong> Hindi pinapayagan ang mga sumusunod:</p>
+                                 <ul class="list-disc list-inside ml-6 space-y-1">
+                                     <li>Pag-access sa account ng ibang tao nang walang pahintulot</li>
+                                     <li>Pagpapakalat ng maling impormasyon</li>
+                                     <li>Pag-abuso sa system resources</li>
+                                     <li>Pag-attempt na i-hack o i-compromise ang system</li>
+                                 </ul>
+                             </div>
+                         </section>
+
+                         <!-- Privacy and Data Protection -->
+                         <section>
+                             <h4 class="text-base font-bold text-gray-900 mb-2">4. Privacy at Proteksyon ng Data</h4>
+                             <div class="text-gray-700 space-y-1 text-xs">
+                                 <p><strong>4.1 Data Collection:</strong> Ang system ay nangongolekta ng personal na impormasyon para sa pagbibigay ng serbisyo.</p>
+                                 <p><strong>4.2 Data Security:</strong> Ang lahat ng data ay naka-encrypt at protektado ayon sa Data Privacy Act of 2012.</p>
+                                 <p><strong>4.3 Data Sharing:</strong> Hindi ibinabahagi ang personal na impormasyon sa mga third parties nang walang pahintulot ng user.</p>
+                             </div>
+                         </section>
+
+                                                 <!-- User Responsibilities -->
+                         <section>
+                             <h4 class="text-base font-bold text-gray-900 mb-2">5. Mga Responsibilidad ng User</h4>
+                             <div class="text-gray-700 space-y-1 text-xs">
+                                 <p><strong>5.1 Account Maintenance:</strong> Ang user ay dapat:</p>
+                                 <ul class="list-disc list-inside ml-6 space-y-1">
+                                     <li>I-update ang kanilang impormasyon kung may pagbabago</li>
+                                     <li>I-report agad ang anumang suspicious activity</li>
+                                     <li>I-secure ang kanilang login credentials</li>
+                                     <li>I-logout palagi pagkatapos gamitin ang system</li>
+                                 </ul>
+                             </div>
+                         </section>
+
+                         <!-- System Availability -->
+                         <section>
+                             <h4 class="text-base font-bold text-gray-900 mb-2">6. Availability ng System</h4>
+                             <div class="text-gray-700 space-y-1 text-xs">
+                                 <p><strong>6.1 Maintenance:</strong> Maaaring magkaroon ng scheduled maintenance ang system na maaaring magdulot ng temporary na pagka-unavailable.</p>
+                                 <p><strong>6.2 Technical Issues:</strong> Hindi garantiya na walang technical issues ang system.</p>
+                             </div>
+                         </section>
+
+                                                 <!-- Intellectual Property -->
+                         <section>
+                             <h4 class="text-base font-bold text-gray-900 mb-2">7. Intellectual Property</h4>
+                             <div class="text-gray-700 space-y-1 text-xs">
+                                 <p><strong>7.1 Ownership:</strong> Ang CCSSMS at lahat ng content nito ay pagmamay-ari ng Caloocan City Government.</p>
+                                 <p><strong>7.2 Usage Rights:</strong> Ang user ay binibigyan ng limited license para gamitin ang system para sa personal na layunin.</p>
+                             </div>
+                         </section>
+
+                         <!-- Limitation of Liability -->
+                         <section>
+                             <h4 class="text-base font-bold text-gray-900 mb-2">8. Limitasyon ng Liability</h4>
+                             <div class="text-gray-700 space-y-1 text-xs">
+                                 <p><strong>8.1 No Warranty:</strong> Ang system ay ibinibigay "as is" nang walang warranty.</p>
+                                 <p><strong>8.2 Limitation:</strong> Hindi mananagot ang Caloocan City Government para sa anumang indirect, incidental, o consequential damages.</p>
+                             </div>
+                         </section>
+
+                                                 <!-- Changes to Terms -->
+                         <section>
+                             <h4 class="text-base font-bold text-gray-900 mb-2">9. Pagbabago sa mga Tuntunin</h4>
+                             <div class="text-gray-700 space-y-1 text-xs">
+                                 <p><strong>9.1 Right to Modify:</strong> Ang Caloocan City Government ay may karapatan na baguhin ang mga tuntunin anumang oras.</p>
+                                 <p><strong>9.2 Notification:</strong> Ang mga pagbabago ay ipapaalam sa mga user sa pamamagitan ng system notification o email.</p>
+                             </div>
+                         </section>
+
+                         <!-- Governing Law -->
+                         <section>
+                             <h4 class="text-base font-bold text-gray-900 mb-2">10. Governing Law</h4>
+                             <div class="text-gray-700 space-y-1 text-xs">
+                                 <p><strong>10.1 Philippine Law:</strong> Ang mga tuntunin na ito ay pinamumunuan ng mga batas ng Republic of the Philippines.</p>
+                                 <p><strong>10.2 Jurisdiction:</strong> Ang mga disputes ay dapat i-resolve sa mga courts ng Caloocan City.</p>
+                             </div>
+                         </section>
+
+                         <!-- Acknowledgment -->
+                         <section class="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                             <h4 class="text-base font-bold text-blue-900 mb-2">Pagkilala</h4>
+                             <p class="text-blue-800 text-xs">Sa pag-click ng "Sumasang-ayon ako" sa registration form, kinikilala mo na:</p>
+                             <ul class="list-disc list-inside ml-6 space-y-1 text-blue-800 text-xs mt-2">
+                                 <li>Nabasa at naintindihan mo ang mga tuntunin na ito</li>
+                                 <li>Sumasang-ayon ka na sundin ang lahat ng mga tuntunin</li>
+                                 <li>Responsable ka sa lahat ng mga aksyon na ginagawa gamit ang iyong account</li>
+                                 <li>Ang Caloocan City Government ay may karapatan na baguhin ang mga tuntunin</li>
+                             </ul>
+                         </section>
+                    </div>
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="bg-gray-50 px-6 py-4 flex justify-end space-x-3">
+                    <button onclick="closeTermsModal()" class="px-6 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded-lg font-medium transition-colors duration-200">
+                        Sarado
+                    </button>
+                    <button onclick="acceptTerms()" class="px-6 py-2 bg-primary hover:bg-secondary text-white rounded-lg font-medium transition-colors duration-200">
+                        Sumasang-ayon Ako
+                    </button>
+                </div>
+            </div>
+                 </div>
+     </div>
+
+     <!-- Privacy Policy Modal -->
+     <div id="privacyModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+         <div class="flex items-center justify-center min-h-screen p-4">
+             <div class="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[85vh] overflow-hidden">
+                 <!-- Modal Header -->
+                 <div class="bg-primary text-white px-6 py-4 flex justify-between items-center">
+                     <div class="flex items-center space-x-3">
+                         <img src="caloocan-seal.png" alt="Caloocan City Seal" class="w-8 h-8 object-contain">
+                         <h3 class="text-xl font-bold">Privacy Policy</h3>
+                     </div>
+                     <button onclick="closePrivacyModal()" class="text-white hover:text-gray-200 text-2xl font-bold">
+                         ×
+                     </button>
+                 </div>
+
+                                   <!-- Modal Content -->
+                  <div class="p-6 overflow-y-auto max-h-[calc(85vh-140px)]">
+                      <div class="space-y-4">
+                          <!-- Introduction -->
+                          <section>
+                              <h4 class="text-base font-bold text-gray-900 mb-2">1. Panimula</h4>
+                              <div class="text-gray-700 space-y-1 text-xs">
+                                  <p>Ang Privacy Policy na ito ay naglalarawan kung paano namin kinokolekta, ginagamit, at pinoprotektahan ang iyong personal na impormasyon sa Caloocan City Social Services Management System (CCSSMS).</p>
+                                  <p>Ang Caloocan City Government ay nakatuon sa pagprotekta ng iyong privacy at pagtiyak na ang iyong personal na data ay ligtas at secure.</p>
+                              </div>
+                          </section>
+
+                                                   <!-- Information We Collect -->
+                          <section>
+                              <h4 class="text-base font-bold text-gray-900 mb-2">2. Impormasyong Kinokolekta Namin</h4>
+                              <div class="text-gray-700 space-y-1 text-xs">
+                                  <p><strong>2.1 Personal Information:</strong></p>
+                                  <ul class="list-disc list-inside ml-6 space-y-1">
+                                      <li>Pangalan (First Name at Last Name)</li>
+                                      <li>Email address</li>
+                                      <li>Phone number</li>
+                                      <li>Date of birth</li>
+                                      <li>Username at password</li>
+                                  </ul>
+                                  <p><strong>2.2 Usage Information:</strong></p>
+                                  <ul class="list-disc list-inside ml-6 space-y-1">
+                                      <li>Login at logout times</li>
+                                      <li>Mga serbisyong na-access</li>
+                                      <li>System interactions</li>
+                                  </ul>
+                              </div>
+                          </section>
+
+                                                   <!-- How We Use Information -->
+                          <section>
+                              <h4 class="text-base font-bold text-gray-900 mb-2">3. Paano Namin Ginagamit ang Impormasyon</h4>
+                              <div class="text-gray-700 space-y-1 text-xs">
+                                  <p><strong>3.1 Primary Purposes:</strong></p>
+                                  <ul class="list-disc list-inside ml-6 space-y-1">
+                                      <li>Pagbibigay ng social services</li>
+                                      <li>Account management at security</li>
+                                      <li>Communication sa mga user</li>
+                                      <li>System improvement</li>
+                                  </ul>
+                                  <p><strong>3.2 Legal Basis:</strong> Ang pagkokolekta ng data ay batay sa Data Privacy Act of 2012 at iba pang applicable na batas.</p>
+                              </div>
+                          </section>
+
+                          <!-- Data Protection -->
+                          <section>
+                              <h4 class="text-base font-bold text-gray-900 mb-2">4. Proteksyon ng Data</h4>
+                              <div class="text-gray-700 space-y-1 text-xs">
+                                  <p><strong>4.1 Security Measures:</strong></p>
+                                  <ul class="list-disc list-inside ml-6 space-y-1">
+                                      <li>Encryption ng data (AES-256)</li>
+                                      <li>Secure HTTPS connection</li>
+                                      <li>Access controls at authentication</li>
+                                      <li>Regular security audits</li>
+                                  </ul>
+                                  <p><strong>4.2 Data Retention:</strong> Ang iyong data ay itinatago hangga't kailangan para sa mga layunin na nakasaad sa policy na ito.</p>
+                              </div>
+                          </section>
+
+                                                   <!-- Data Sharing -->
+                          <section>
+                              <h4 class="text-base font-bold text-gray-900 mb-2">5. Pagbabahagi ng Data</h4>
+                              <div class="text-gray-700 space-y-1 text-xs">
+                                  <p><strong>5.1 No Unauthorized Sharing:</strong> Hindi namin ibinabahagi ang iyong personal na impormasyon sa mga third parties nang walang iyong pahintulot.</p>
+                                  <p><strong>5.2 Legal Requirements:</strong> Maaari naming ibahagi ang data kung kinakailangan ng batas o para sa public safety.</p>
+                                  <p><strong>5.3 Service Providers:</strong> Maaari kaming gumamit ng trusted service providers na sumusunod sa aming privacy standards.</p>
+                              </div>
+                          </section>
+
+                          <!-- Your Rights -->
+                          <section>
+                              <h4 class="text-base font-bold text-gray-900 mb-2">6. Iyong mga Karapatan</h4>
+                              <div class="text-gray-700 space-y-1 text-xs">
+                                  <p><strong>6.1 Access:</strong> May karapatan kang makita ang iyong personal na data na nakaimbak sa system.</p>
+                                  <p><strong>6.2 Correction:</strong> May karapatan kang i-update o i-correct ang maling impormasyon.</p>
+                                  <p><strong>6.3 Deletion:</strong> May karapatan kang humiling na tanggalin ang iyong data (subject to legal requirements).</p>
+                                  <p><strong>6.4 Portability:</strong> May karapatan kang makakuha ng kopya ng iyong data sa electronic format.</p>
+                              </div>
+                          </section>
+
+                                                   <!-- Cookies and Tracking -->
+                          <section>
+                              <h4 class="text-base font-bold text-gray-900 mb-2">7. Cookies at Tracking</h4>
+                              <div class="text-gray-700 space-y-1 text-xs">
+                                  <p><strong>7.1 Essential Cookies:</strong> Gumagamit kami ng essential cookies para sa system functionality at security.</p>
+                                  <p><strong>7.2 No Third-Party Tracking:</strong> Hindi kami gumagamit ng third-party tracking o advertising cookies.</p>
+                                  <p><strong>7.3 Cookie Management:</strong> Maaari mong i-manage ang iyong cookie preferences sa iyong browser settings.</p>
+                              </div>
+                          </section>
+
+                          <!-- Children's Privacy -->
+                          <section>
+                              <h4 class="text-base font-bold text-gray-900 mb-2">8. Privacy ng mga Bata</h4>
+                              <div class="text-gray-700 space-y-1 text-xs">
+                                  <p><strong>8.1 Age Requirement:</strong> Ang system ay para sa mga user na 13 taong gulang pataas.</p>
+                                  <p><strong>8.2 Parental Consent:</strong> Para sa mga user na 13-17 taong gulang, kinakailangan ang parental consent.</p>
+                                  <p><strong>8.3 Protection:</strong> Ang mga personal na data ng mga menor de edad ay may karagdagang proteksyon.</p>
+                              </div>
+                          </section>
+
+                                                   <!-- Changes to Policy -->
+                          <section>
+                              <h4 class="text-base font-bold text-gray-900 mb-2">9. Pagbabago sa Privacy Policy</h4>
+                              <div class="text-gray-700 space-y-1 text-xs">
+                                  <p><strong>9.1 Notification:</strong> Ipaalam namin sa iyo ang anumang pagbabago sa privacy policy.</p>
+                                  <p><strong>9.2 Continued Use:</strong> Ang patuloy na paggamit ng system ay nangangahulugan ng pagsang-ayon sa mga pagbabago.</p>
+                              </div>
+                          </section>
+
+                          <!-- Contact Information -->
+                          <section>
+                              <h4 class="text-base font-bold text-gray-900 mb-2">10. Contact Information</h4>
+                              <div class="text-gray-700 space-y-1 text-xs">
+                                  <p><strong>10.1 Data Protection Officer:</strong></p>
+                                  <ul class="list-disc list-inside ml-6 space-y-1">
+                                      <li>Email: dpo@caloocancity.gov.ph</li>
+                                      <li>Phone: +63 2 8XXX XXXX</li>
+                                      <li>Address: Caloocan City Hall, Caloocan City</p>
+                                  </ul>
+                                  <p><strong>10.2 Complaints:</strong> Para sa mga reklamo o concerns tungkol sa privacy, makipag-ugnayan sa aming Data Protection Officer.</p>
+                              </div>
+                          </section>
+
+                                                   <!-- Acknowledgment -->
+                          <section class="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                              <h4 class="text-base font-bold text-blue-900 mb-2">Pagkilala</h4>
+                              <p class="text-blue-800 text-xs">Sa pag-click ng "Sumasang-ayon ako" sa registration form, kinikilala mo na:</p>
+                              <ul class="list-disc list-inside ml-6 space-y-1 text-blue-800 text-xs mt-2">
+                                  <li>Nabasa at naintindihan mo ang privacy policy na ito</li>
+                                  <li>Sumasang-ayon ka sa pagkokolekta at paggamit ng iyong data</li>
+                                  <li>Naiintindihan mo ang iyong mga karapatan sa privacy</li>
+                                  <li>Sumasang-ayon ka sa mga security measures na ginagamit namin</li>
+                              </ul>
+                          </section>
+                     </div>
+                 </div>
+
+                 <!-- Modal Footer -->
+                 <div class="bg-gray-50 px-6 py-4 flex justify-end space-x-3">
+                     <button onclick="closePrivacyModal()" class="px-6 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded-lg font-medium transition-colors duration-200">
+                         Sarado
+                     </button>
+                     <button onclick="acceptPrivacy()" class="px-6 py-2 bg-primary hover:bg-secondary text-white rounded-lg font-medium transition-colors duration-200">
+                         Sumasang-ayon Ako
+                     </button>
+                 </div>
+             </div>
+         </div>
+     </div>
+ </body>
+ </html>
